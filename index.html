@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>祖兒的答案之書</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Serif TC", "Songti TC", "Microsoft JhengHei", serif; background: #17141e; color: #f5e9db; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #4a3041 0%, #211a27 42%, #15131d 100%); }
+    main { width: min(100% - 32px, 650px); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow, .step { color: #d6ad85; letter-spacing: .22em; font-size: 12px; }
+    header { text-align: center; margin-bottom: 32px; }
+    .sparkle { color: #edccaa; font-size: 28px; }
+    h1 { font-size: clamp(32px, 8vw, 48px); font-weight: 500; letter-spacing: .12em; margin: 10px 0; }
+    .subtitle { color: #c6b5b5; font-size: 14px; letter-spacing: .08em; line-height: 1.8; }
+    .card { padding: clamp(22px, 5vw, 38px); border: 1px solid #806773; background: linear-gradient(145deg, #342734eF, #231d2aF2); border-radius: 6px; box-shadow: 0 18px 70px #08070c80; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, #90717b, transparent); margin: 27px 0; }
+    label { display: block; font-size: 16px; margin: 11px 0; letter-spacing: .04em; }
+    textarea, input { width: 100%; color: #f8eddf; font: inherit; background: #1d1922; border: 1px solid #6d5965; border-radius: 4px; padding: 14px; outline: none; }
+    textarea { resize: vertical; min-height: 88px; }
+    textarea:focus, input:focus { border-color: #e5bf95; }
+    textarea::placeholder, input::placeholder { color: #897a80; }
+    .number-row { display: flex; gap: 10px; }
+    .number-row input { flex: 1; min-width: 0; }
+    button { font: inherit; cursor: pointer; border-radius: 4px; transition: background .2s, transform .2s; }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:focus-visible { outline: 2px solid #f4d0a6; outline-offset: 3px; }
+    .secondary { padding: 12px 18px; border: 1px solid #aa8791; background: transparent; color: #ead7cd; white-space: nowrap; }
+    .secondary:hover:not(:disabled) { background: #59414c; }
+    .primary { width: 100%; padding: 15px; border: 1px solid #e8c8a9; background: #e0bb98; color: #2a1b22; letter-spacing: .12em; font-weight: bold; }
+    .primary:hover:not(:disabled) { background: #f0d2b2; }
+    button:disabled { opacity: .42; cursor: not-allowed; }
+    .hint { color: #bdabb0; font-size: 13px; line-height: 1.8; margin: 10px 0 0; }
+    .casting-board { position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(20px, 8vw, 55px); min-height: 190px; margin: 22px 0 8px; overflow: hidden; border: 1px solid #6f5154; border-radius: 50%; background: radial-gradient(ellipse at center, #63433b 0%, #3c292e 62%, #261e29 100%); box-shadow: inset 0 4px 20px #160c1280, 0 2px 6px #0005; }
+    .casting-board::after { content: ""; position: absolute; inset: 12px; border: 1px solid #b0836640; border-radius: 50%; pointer-events: none; }
+    .jiao { position: relative; z-index: 1; width: clamp(88px, 23vw, 124px); perspective: 700px; filter: drop-shadow(4px 12px 6px #130a0b99); }
+    .jiao:first-child { transform: rotate(-24deg); }
+    .jiao:nth-child(2) { transform: rotate(28deg); }
+    .jiao-inner { position: relative; width: 100%; aspect-ratio: 120 / 95; transform-style: preserve-3d; transform: rotateY(var(--flip, 0deg)); }
+    .jiao-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+    .jiao-back { transform: rotateY(180deg); }
+    .casting-board.throwing .jiao:first-child { animation: toss-left 1.4s cubic-bezier(.18,.62,.35,1) both; }
+    .casting-board.throwing .jiao:nth-child(2) { animation: toss-right 1.4s cubic-bezier(.18,.62,.35,1) both; }
+    .casting-board.throwing .jiao-inner { animation: tumble 1.4s ease-out both; }
+    @keyframes toss-left {
+      0% { transform: translate(0,0) rotate(-24deg); }
+      22% { transform: translate(22px,-42px) rotate(110deg); }
+      51% { transform: translate(-15px,15px) rotate(220deg); }
+      67% { transform: translate(-8px,-13px) rotate(290deg); }
+      84% { transform: translate(0,3px) rotate(327deg); }
+      100% { transform: translate(0,0) rotate(336deg); }
+    }
+    @keyframes toss-right {
+      0% { transform: translate(0,0) rotate(28deg); }
+      24% { transform: translate(-22px,-48px) rotate(-110deg); }
+      52% { transform: translate(14px,14px) rotate(-225deg); }
+      68% { transform: translate(8px,-12px) rotate(-295deg); }
+      85% { transform: translate(0,3px) rotate(-324deg); }
+      100% { transform: translate(0,0) rotate(-332deg); }
+    }
+    @keyframes tumble {
+      from { transform: rotateY(0deg) rotateX(0deg); }
+      to { transform: rotateY(calc(var(--flip, 0deg) + 1080deg)) rotateX(360deg); }
+    }
+    .face-labels { display: flex; justify-content: center; gap: 30px; color: #d3b6aa; font-size: 12px; letter-spacing: .12em; }
+    .face-labels span { width: 100px; text-align: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .casting-board.throwing .jiao, .casting-board.throwing .jiao-inner { animation: none; }
+    }
+    .cups { display: flex; justify-content: center; gap: 13px; margin: 18px 0; }
+    .cup { display: grid; place-items: center; height: 42px; width: 42px; border-radius: 50%; border: 1px solid #876d75; color: #c0a3a4; }
+    .cup.success { color: #f4dbc0; background: #9c675b; border-color: #d6a38b; }
+    #status { text-align: center; min-height: 42px; color: #dbc8c4; line-height: 1.6; font-size: 14px; }
+    .error { color: #ffb6a8 !important; }
+    .result { text-align: center; padding: 12px 0 2px; }
+    .result[hidden], [hidden] { display: none; }
+    .quote { font-size: clamp(23px, 5vw, 31px); line-height: 1.8; margin: 24px auto 16px; color: #f9e8d5; overflow-wrap: anywhere; }
+    .song { color: #d7ad8a; letter-spacing: .12em; }
+    .question-display { color: #baabb0; font-size: 14px; overflow-wrap: anywhere; }
+    .actions { margin-top: 24px; }
+    footer { text-align: center; color: #a9989d; font-size: 12px; line-height: 1.9; margin-top: 25px; }
+    a { color: #d3b49e; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="sparkle" aria-hidden="true">✦</div>
+    <div class="eyebrow">A LITTLE ANSWER FROM JOEY</div>
+    <h1>祖兒的答案之書</h1>
+    <div class="subtitle">把心事交給一個數字，讓歌聲陪你想一想。</div>
+  </header>
+  <section class="card" aria-label="答案之書">
+    <form id="form">
+      <div class="step">01 / 問一個問題</div>
+      <label for="question">此刻，你想知道什麼？</label>
+      <textarea id="question" maxlength="300" required placeholder="例如：我應該勇敢往前走嗎？"></textarea>
+      <p class="hint">試著問一個具體的問題，然後靜下來想一想。</p>
+      <div class="divider"></div>
+      <div class="step">02 / 選一個數字</div>
+      <label for="number">憑直覺選擇 1–416</label>
+      <div class="number-row">
+        <input id="number" type="number" inputmode="numeric" min="1" max="416" step="1" required placeholder="輸入你的數字">
+        <button class="secondary" id="random" type="button">隨機選擇</button>
+      </div>
+      <p class="hint">同一天、同一個問題和數字，會得到相同的答案。</p>
+      <div class="divider"></div>
+      <div class="step">03 / 擲筊確認</div>
+      <label>連續擲出三次聖筊，翻開你的答案</label>
+      <p class="hint">一平一凸為聖筊；兩平為笑筊，兩凸為陰筊。笑筊或陰筊會讓連續次數歸零。</p>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+        <defs>
+          <linearGradient id="wood-flat" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f39571"/><stop offset=".18" stop-color="#ce503d"/><stop offset=".6" stop-color="#a42f26"/><stop offset="1" stop-color="#6b1a1b"/>
+          </linearGradient>
+          <radialGradient id="wood-round" cx=".35" cy=".2" r=".8">
+            <stop stop-color="#f6ad88"/><stop offset=".35" stop-color="#d65a43"/><stop offset=".75" stop-color="#a22c24"/><stop offset="1" stop-color="#58171a"/>
+          </radialGradient>
+          <symbol id="flat-face" viewBox="0 0 120 95">
+            <path d="M8 16 Q60 24 112 16 Q109 63 60 85 Q11 63 8 16Z" fill="#541918" stroke="#351114" stroke-width="3" transform="translate(0 5)"/>
+            <path d="M8 16 Q60 24 112 16 Q109 63 60 85 Q11 63 8 16Z" fill="url(#wood-flat)" stroke="#ef9a76" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M17 25 Q61 32 102 25 M22 36 Q60 42 98 35 M31 49 Q60 55 89 47 M40 61 Q60 65 80 59" fill="none" stroke="#ffc2a1" stroke-opacity=".17" stroke-width="1.5"/>
+            <path d="M16 19 Q60 26 104 19" fill="none" stroke="#ffcead" stroke-opacity=".45" stroke-width="2"/>
+          </symbol>
+          <symbol id="round-face" viewBox="0 0 120 95">
+            <path d="M8 16 Q60 24 112 16 Q109 63 60 85 Q11 63 8 16Z" fill="#501416" stroke="#351114" stroke-width="3" transform="translate(0 5)"/>
+            <path d="M8 16 Q60 24 112 16 Q109 63 60 85 Q11 63 8 16Z" fill="url(#wood-round)" stroke="#ef9875" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M19 24 Q58 31 98 24 Q90 53 60 73 Q31 54 19 24Z" fill="none" stroke="#ffbaa0" stroke-opacity=".17" stroke-width="2"/>
+            <path d="M24 28 Q46 35 65 31" fill="none" stroke="#ffe0c4" stroke-opacity=".36" stroke-linecap="round" stroke-width="4"/>
+          </symbol>
+        </defs>
+      </svg>
+      <div id="board" class="casting-board" aria-hidden="true">
+        <div class="jiao"><div class="jiao-inner" id="jiao-one">
+          <svg class="jiao-face" viewBox="0 0 120 95"><use href="#flat-face"/></svg>
+          <svg class="jiao-face jiao-back" viewBox="0 0 120 95"><use href="#round-face"/></svg>
+        </div></div>
+        <div class="jiao"><div class="jiao-inner" id="jiao-two">
+          <svg class="jiao-face" viewBox="0 0 120 95"><use href="#flat-face"/></svg>
+          <svg class="jiao-face jiao-back" viewBox="0 0 120 95"><use href="#round-face"/></svg>
+        </div></div>
+      </div>
+      <div class="face-labels" aria-hidden="true"><span id="side-one">未擲</span><span id="side-two">未擲</span></div>
+      <div class="cups" aria-label="連續聖筊次數">
+        <span class="cup">一</span><span class="cup">二</span><span class="cup">三</span>
+      </div>
+      <p id="status" role="status" aria-live="polite">準備好了，就擲出第一筊。</p>
+      <button class="primary" id="throw" type="submit">擲 筊</button>
+    </form>
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="divider"></div>
+      <div class="step">YOUR ANSWER / 今日的答案</div>
+      <p class="question-display" id="question-display"></p>
+      <blockquote class="quote" id="quote"></blockquote>
+      <p class="song" id="song"></p>
+      <p class="hint" id="result-meta"></p>
+      <div class="actions"><button class="secondary" id="again" type="button">再問一個問題</button></div>
+    </section>
+  </section>
+  <footer>
+    以你提供的歌詞片段與關鍵字配對；並非 AI 理解或預言。<br>
+    416 個數字會重複對應有限的歌詞片段，僅供娛樂與自我反思。<br>
+    問題與結果只在此瀏覽器頁面中處理，不會上傳。
+  </footer>
+</main>
+<script>
+"use strict";
+// The excerpts below are selected from lyrics supplied by the user.
+const answers = [
+  {song:"心淡", text:"春天分手 秋天會習慣 苦衝開了便淡", tags:["分手","時間"]},
+  {song:"心淡", text:"往後這半年間......只愛自己", tags:["自己","分手"]},
+  {song:"這就是愛嗎？", text:"只怕你 把習慣 當作愛", tags:["愛情","選擇"]},
+  {song:"這就是愛嗎？", text:"未知的明天總讓我徬徨", tags:["未來","迷惘"]},
+  {song:"長大", text:"累了時候 問自己 你好嗎", tags:["自己","疲憊"]},
+  {song:"長大", text:"擁擠的城市裡 尋找自己的偉大", tags:["成長","工作"]},
+  {song:"小小", text:"等相遇的緣分", tags:["相遇","愛情"]},
+  {song:"小小", text:"小小的手牽小小的人", tags:["愛情","回憶"]},
+  {song:"獨照", text:"溫柔在左邊 深情在右邊", tags:["回憶","愛情"]},
+  {song:"習慣失戀", text:"愛人難 我肯學 定能愛下去", tags:["愛情","成長"]},
+  {song:"習慣失戀", text:"我仍能 繼續追", tags:["勇氣","未來"]},
+  {song:"花千樹", text:"一朵花跟森林", tags:["選擇","愛情"]},
+  {song:"花千樹", text:"回頭只怕兜兜轉太耐", tags:["選擇","猶豫"]},
+  {song:"流沙", text:"有什麼 放不下", tags:["放下","分手"]},
+  {song:"流沙", text:"誰知道 下一分 下一秒 會如何 變化", tags:["未來","變化"]},
+  {song:"痛愛", text:"心知要換個別人", tags:["愛情","選擇"]},
+  {song:"我的驕傲", text:"被愛的 能活得這樣勇敢", tags:["勇氣","愛情"]},
+  {song:"我的驕傲", text:"無論有誰嫌棄我 投入卻無人可阻", tags:["勇氣","工作"]},
+  {song:"6號愛人", text:"由我去決定誰 才應該在我心中擁有位置", tags:["愛情","自己"]},
+  {song:"爭氣", text:"如果 天都迫我爭氣 離去 大概不會死", tags:["分手","勇氣"]},
+  {song:"九秒九", text:"給牽掛乃幸運", tags:["愛情","友情"]},
+  {song:"九秒九", text:"若果出事 連夜聯繫我 隨時趕到", tags:["友情","陪伴"]},
+  {song:"心之科學", text:"有人是獨個 離場才完美", tags:["分手","自己"]},
+  {song:"心之科學", text:"幸福 既然隨機 你為何心死", tags:["未來","迷惘"]},
+  {song:"Pretty Crazy", text:"無人明白 是罪嗎 最怕正常", tags:["自己","勇氣"]},
+  {song:"Pretty Crazy", text:"這叫創作力 不叫病", tags:["創作","工作"]},
+  {song:"東京人壽", text:"趁一切 都正好", tags:["現在","選擇"]},
+  {song:"東京人壽", text:"撮合無盡 的偶然來盡興", tags:["現在","相遇"]},
+  {song:"悲觀生物學", text:"可是春色可以藏 心裡", tags:["回憶","放下"]},
+  {song:"煙花紀", text:"快樂自然自己付賬", tags:["自己","旅行"]},
+  {song:"空港", text:"跌痛了 我會努力從原地起", tags:["勇氣","成長"]},
+  {song:"空港", text:"迷失了到底要飛哪方", tags:["迷惘","未來"]},
+  {song:"再見我的初戀", text:"別忘記你我要繼續盛放", tags:["分手","成長"]},
+  {song:"再見我的初戀", text:"用有限寶貴時光換無限神往", tags:["時間","未來"]},
+  {song:"天之驕女", text:"腳步願放慢迎合去就你", tags:["愛情","工作"]},
+  {song:"逃避你", text:"如共你從沒開始 不會有終結", tags:["愛情","勇氣"]},
+  {song:"桃色冒險", text:"讓往事流逝 一圈 又一圈 像煙", tags:["放下","分手"]},
+  {song:"桃色冒險", text:"差天隔地 但自由在握", tags:["自由","旅行"]},
+  {song:"世上只有", text:"謝謝你的關顧 與及無償的愛護", tags:["家人","陪伴"]},
+  {song:"特別嘉賓", text:"當我最快樂時替我高興", tags:["友情","陪伴"]},
+  {song:"破相", text:"若我敢 再次試試蜜運", tags:["愛情","勇氣"]},
+  {song:"黃色大門", text:"夢要變真也沒那樣遠", tags:["夢想","未來"]},
+  {song:"黃色大門", text:"生命從未如樂園 也可靠我創造浮現", tags:["創作","勇氣"]},
+  {song:"搜神記", text:"記住我亦有自己見地", tags:["自己","選擇"]},
+  {song:"搜神記", text:"想快樂不靠神跡才懂創世紀", tags:["自己","成長"]},
+  {song:"最後的茱麗葉", text:"既說過後會有期", tags:["相遇","愛情"]},
+  {song:"麻煩你", text:"我故作這樣強可否終於給我好收場", tags:["疲憊","自己"]}
+];
+const categories = [
+  {terms:/分手|離開|離別|失戀|前任|前度|復合|放下|分開|離婚|分开|离开|失恋|复合|放不下/, tags:["分手","放下","回憶"]},
+  {terms:/愛|爱|喜歡|喜欢|戀|恋|感情|男友|女友|暗戀|暗恋|對象|对象|結婚|结婚/, tags:["愛情","相遇"]},
+  {terms:/工作|事業|事业|職場|职场|上班|老闆|老板|升職|升职|辭職|辞职|考試|考试|學業|学业/, tags:["工作","成長"]},
+  {terms:/家人|父母|媽媽|妈妈|爸爸|親人|亲人|家庭/, tags:["家人","陪伴"]},
+  {terms:/朋友|友情|友誼|友谊|陪伴/, tags:["友情","陪伴"]},
+  {terms:/累|疲憊|疲惫|壓力|压力|焦慮|焦虑|難過|难过|傷心|伤心/, tags:["疲憊","自己"]},
+  {terms:/選|选|決定|决定|應該|应该|要不要|猶豫|犹豫/, tags:["選擇","勇氣"]},
+  {terms:/未來|未来|迷惘|迷茫|方向|夢想|梦想|成長|成长/, tags:["未來","成長","迷惘"]},
+  {terms:/旅行|旅遊|旅游|出發|出发|搬家|移民/, tags:["旅行","自由"]},
+  {terms:/自己|自信|勇敢|勇氣|勇气/, tags:["自己","勇氣"]}
+];
+const $ = id => document.getElementById(id);
+const form = $("form"), question = $("question"), number = $("number"), status = $("status");
+const cups = Array.from(document.querySelectorAll(".cup"));
+let streak = 0;
+let locked = null;
+let throwing = false;
+function localDate() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-");
+}
+function hash(text) {
+  let value = 2166136261;
+  for (const char of text) value = Math.imul(value ^ char.codePointAt(0), 16777619) >>> 0;
+  return value;
+}
+function chooseAnswer(q, n, day) {
+  const matched = new Set(categories.filter(c => c.terms.test(q)).flatMap(c => c.tags));
+  const candidates = matched.size ? answers.filter(a => a.tags.some(tag => matched.has(tag))) : answers;
+  return {answer:candidates[hash(`${day}|${q.trim()}|${n}`) % candidates.length], matched:matched.size > 0};
+}
+function randomInt(max) {
+  if (globalThis.crypto && globalThis.crypto.getRandomValues) {
+    const values = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / max) * max;
+    do { crypto.getRandomValues(values); } while (values[0] >= limit);
+    return values[0] % max;
+  }
+  return Math.floor(Math.random() * max);
+}
+function updateCups() {
+  cups.forEach((cup, index) => cup.classList.toggle("success", index < streak));
+}
+function resetProgress() {
+  streak = 0;
+  locked = null;
+  updateCups();
+  $("jiao-one").style.setProperty("--flip", "0deg");
+  $("jiao-two").style.setProperty("--flip", "0deg");
+  $("side-one").textContent = "未擲";
+  $("side-two").textContent = "未擲";
+  $("result").hidden = true;
+  $("throw").disabled = false;
+  status.classList.remove("error");
+  status.textContent = "準備好了，就擲出第一筊。";
+}
+$("random").addEventListener("click", () => { number.value = randomInt(416)+1; resetProgress(); });
+question.addEventListener("input", resetProgress);
+number.addEventListener("input", resetProgress);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (throwing) return;
+  if (!form.reportValidity()) return;
+  const q = question.value.trim();
+  const n = Number(number.value);
+  if (!q) {
+    status.textContent = "請先寫下你的問題。";
+    status.classList.add("error");
+    question.focus();
+    return;
+  }
+  if (!Number.isInteger(n) || n < 1 || n > 416) {
+    status.textContent = "請選擇 1 到 416 之間的整數。";
+    status.classList.add("error");
+    number.focus();
+    return;
+  }
+  status.classList.remove("error");
+  if (!locked) locked = {q, n, day:localDate()};
+  const side1 = randomInt(2), side2 = randomInt(2);
+  throwing = true;
+  question.disabled = number.disabled = $("random").disabled = $("throw").disabled = true;
+  $("side-one").textContent = $("side-two").textContent = "擲筊中";
+  status.textContent = "筊杯落下中⋯";
+  $("jiao-one").style.setProperty("--flip", side1 ? "180deg" : "0deg");
+  $("jiao-two").style.setProperty("--flip", side2 ? "180deg" : "0deg");
+  $("board").classList.add("throwing");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => {
+    $("board").classList.remove("throwing");
+    $("side-one").textContent = side1 ? "凸面" : "平面";
+    $("side-two").textContent = side2 ? "凸面" : "平面";
+    throwing = false;
+    question.disabled = number.disabled = $("random").disabled = $("throw").disabled = false;
+  if (side1 !== side2) {
+    streak++;
+    status.textContent = `聖筊（一平一凸）！連續 ${streak} 次。`;
+  } else {
+    streak = 0;
+    status.textContent = side1 === 0 ? "笑筊（兩平）：連續次數歸零，可再試一次。" : "陰筊（兩凸）：連續次數歸零，可再試一次。";
+  }
+  updateCups();
+  if (streak === 3) {
+    const result = chooseAnswer(locked.q, locked.n, locked.day);
+    $("question-display").textContent = `「${locked.q}」`;
+    $("quote").textContent = `「${result.answer.text}」`;
+    $("song").textContent = `— 容祖兒《${result.answer.song}》`;
+    $("result-meta").textContent = `${locked.day} · 第 ${locked.n} 號 · ${result.matched ? "依問題關鍵字選取" : "未匹配關鍵字，從全部片段選取"}`;
+    $("result").hidden = false;
+    $("throw").disabled = true;
+    $("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  }, reducedMotion ? 100 : 1400);
+});
+$("again").addEventListener("click", () => {
+  question.value = "";
+  number.value = "";
+  resetProgress();
+  question.focus();
+});
+</script>
+</body>
+</html>
