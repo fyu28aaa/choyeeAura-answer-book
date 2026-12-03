@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: #181512; color: #e8dfce; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #e6bf78; outline-offset: 3px; }
