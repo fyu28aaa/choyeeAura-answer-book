@@ -1,7 +1,8 @@
 <main>
+  <a class="skip-link" href="#question">跳至提問</a>
   <div class="topline">
-    <span>JOEY / ANSWER COLLECTION</span>
-    <span>一首歌，一個答案</span>
+    <span class="brand"><b aria-hidden="true">✳</b> JOEY / ANSWER COLLECTION</span>
+    <nav aria-label="主要導覽"><a href="#listening-room">開始提問 ↗</a><a href="#how-it-works">玩法說明</a></nav>
   </div>
 
   <header class="masthead">
@@ -9,6 +10,7 @@
       <p class="eyebrow">SIDE A &nbsp;·&nbsp; AN ANSWER FOR YOU</p>
       <h1>祖兒的<br>答案之書<span>。</span></h1>
       <p class="intro">把心事交給一個數字，<br>讓歌聲陪你想一想。</p>
+      <a class="hero-cta" href="#question">為心事，選一首歌 <span aria-hidden="true">↗</span></a>
       <div class="hero-footer"><span>心有所問</span><span class="hero-rule"></span><span class="flower-mark" aria-hidden="true">✿</span><span>自有回音</span></div>
     </div>
     <div class="album-art" aria-hidden="true">
@@ -32,11 +34,17 @@
       <div class="vinyl">
         <div class="vinyl-label"><small>THE ANSWER</small><span>祖</span><small>33 ⅓ RPM</small></div>
       </div>
+      <span class="edition">ORANGE TULIP<br>EDITION / VOL. 01</span>
     </div>
   </header>
 
-  <div class="section-bar"><span>THE LISTENING ROOM</span><span>從這裡開始 &nbsp; ↘</span></div>
-  <section class="book" aria-label="答案之書">
+  <section id="how-it-works" class="liner-notes" aria-label="玩法說明">
+    <div><span class="note-index">01 / ASK</span><p>留下一個問題</p><small>給此刻的自己，一點空間。</small></div>
+    <div><span class="note-index">02 / CHOOSE</span><p>選擇 1–416</p><small>跟著直覺，挑一個數字。</small></div>
+    <div><span class="note-index">03 / DISCOVER</span><p>三次聖筊，一句回音</p><small>讓歌詞成為思考的起點。</small></div>
+  </section>
+  <div class="section-bar"><span>SIDE B / THE LISTENING ROOM</span><span>30 首歌 · 47 個片段</span></div>
+  <section id="listening-room" class="book" aria-label="答案之書">
     <form (submit)="cast($event)" class="workspace">
       <div class="fields">
         <div class="section-heading"><span>01</span><div><p>THE QUESTION</p><h2>心裡想問什麼？</h2></div></div>
@@ -57,7 +65,7 @@
         </div>
       </div>
 
-      <div class="casting-panel">
+      <div class="casting-panel" [class.is-rolling]="rolling()" [attr.aria-busy]="rolling()">
         <div class="section-heading casting-heading"><span>03</span><div><p>CAST THE BLOCKS</p><h2>擲筊，請一個答案</h2></div></div>
         <p class="casting-description">連續三次聖筊，便可翻開答案。笑筊、陰筊或立筊會重新計算。</p>
         <div class="stage">
@@ -82,6 +90,7 @@
     @if (reading(); as result) {
       <section id="result" class="result" aria-live="polite">
         <div class="result-top"><span>NOW PLAYING</span><span>NO. {{ result.number }}</span></div>
+        <div class="answer-disc" aria-hidden="true"><span>祖</span></div>
         <p class="asked">「{{ result.question }}」</p>
         <blockquote>「{{ result.answer.text }}」</blockquote>
         <p class="song">容祖兒 ·《{{ result.answer.song }}》</p>
