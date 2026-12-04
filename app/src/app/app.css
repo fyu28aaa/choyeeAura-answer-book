@@ -53,10 +53,10 @@ button:not(:disabled):hover { transform: translateY(-1px); }
 .flower-badge svg { width: 30px; height: 30px; }
 .track-note p { margin: 0; font: 9px Arial, sans-serif; font-weight: 700; letter-spacing: .12em; line-height: 1.6; }
 .casting-description { color: #806f62; font-size: 12px; line-height: 1.8; margin: -2px 0 13px; }
-.stage { position: relative; overflow: hidden; background: #352015; border: 5px solid #432b24; }
-.stage-caption { position: absolute; z-index: 1; top: 12px; left: 13px; right: 13px; display: flex; justify-content: space-between; gap: 6px; color: #f7e3ca; font: 9px Arial, sans-serif; letter-spacing: .12em; pointer-events: none; text-shadow: 0 1px 5px #000; }
+.stage { position: relative; overflow: hidden; background: #bea384; border: 5px solid #5b4037; box-shadow: 0 7px 18px #3c251a24; }
+.stage-caption { position: absolute; z-index: 1; top: 0; left: 0; right: 0; padding: 11px 13px 15px; background: linear-gradient(#3a241dcc, transparent); display: flex; justify-content: space-between; gap: 6px; color: #fff7ea; font: 9px Arial, sans-serif; letter-spacing: .12em; pointer-events: none; text-shadow: 0 1px 5px #000; }
 canvas { display: block; width: 100%; height: clamp(225px, 30vw, 300px); }
-.face-labels { position: absolute; bottom: 12px; left: 14%; right: 14%; display: flex; justify-content: space-around; color: #ffecdb; font-size: 11px; letter-spacing: .08em; text-shadow: 0 1px 5px #000; pointer-events: none; }
+.face-labels { position: absolute; bottom: 0; left: 0; right: 0; padding: 18px 14% 10px; background: linear-gradient(transparent, #3a241db3); display: flex; justify-content: space-around; color: #fffaf0; font-size: 11px; letter-spacing: .08em; text-shadow: 0 1px 4px #24100a; pointer-events: none; }
 .scene-error { color: #8d302b; border-left: 2px solid #b65b4c; padding-left: 12px; font-size: 13px; line-height: 1.6; }
 .progress { display: flex; align-items: center; justify-content: center; margin: 18px auto 10px; }
 .progress span { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #c5ab9b; border-radius: 50%; color: #967e71; font-size: 11px; }
