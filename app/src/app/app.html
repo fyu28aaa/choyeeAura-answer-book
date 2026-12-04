@@ -9,10 +9,21 @@
       <p class="eyebrow">SIDE A &nbsp;·&nbsp; AN ANSWER FOR YOU</p>
       <h1>祖兒的<br>答案之書<span>。</span></h1>
       <p class="intro">把心事交給一個數字，<br>讓歌聲陪你想一想。</p>
-      <div class="hero-footer"><span>心有所問</span><span class="hero-rule"></span><span>自有回音</span></div>
+      <div class="hero-footer"><span>心有所問</span><span class="hero-rule"></span><span class="flower-mark" aria-hidden="true">✿</span><span>自有回音</span></div>
     </div>
     <div class="album-art" aria-hidden="true">
       <div class="sleeve">
+        <svg class="sleeve-flowers" viewBox="0 0 145 185" fill="none" aria-hidden="true" focusable="false">
+          <path d="M75 180C72 135 81 101 91 61M75 180C68 135 52 106 40 77M75 180C83 147 105 125 116 93" stroke="#667b58" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M75 174C52 161 40 143 37 121C59 131 72 147 75 174Z" fill="#809369"/>
+          <path d="M75 168C91 148 105 143 124 144C108 160 91 169 75 168Z" fill="#a2a979"/>
+          <path d="M91 68C75 67 69 55 71 33L81 41L91 25L101 41L111 33C113 55 107 67 91 68Z" fill="#d67040"/>
+          <path d="M91 68C82 65 79 53 81 41L91 25L101 41C103 53 100 65 91 68Z" fill="#f3a05d"/>
+          <path d="M40 84C27 83 21 73 23 55L31 62L40 48L49 62L57 55C59 73 53 83 40 84Z" fill="#cb6337"/>
+          <path d="M40 84C33 82 30 72 31 62L40 48L49 62C50 72 47 82 40 84Z" fill="#ef9553"/>
+          <path d="M116 100C105 99 100 91 102 75L109 81L116 69L123 81L130 75C132 91 127 99 116 100Z" fill="#d87a43"/>
+          <path d="M116 100C110 98 108 90 109 81L116 69L123 81C124 90 122 98 116 100Z" fill="#f5ac68"/>
+        </svg>
         <span class="sleeve-top">THE ANSWER COLLECTION</span>
         <span class="sleeve-number">01—416</span>
         <span class="sleeve-title">答案<br>之書</span>
@@ -40,7 +51,10 @@
           <button class="secondary" type="button" [disabled]="rolling()" (click)="randomNumber()">隨機選擇</button>
         </div>
         <p class="hint">同一天、同一個問題和數字，會得到相同的答案。</p>
-        <div class="track-note" aria-hidden="true"><span>♫</span><p>EVERY QUESTION<br>DESERVES A SONG.</p></div>
+        <div class="track-note" aria-hidden="true">
+          <span class="flower-badge"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27V15M16 23C12 23 10 21 9 18M16 24C20 24 22 22 23 19" stroke="#667b58" stroke-width="1.5" stroke-linecap="round"/><path d="M16 17C11 17 9 13 10 7L13 9L16 5L19 9L22 7C23 13 21 17 16 17Z" fill="#d46f3e"/><path d="M16 17C13 16 12 13 13 9L16 5L19 9C20 13 19 16 16 17Z" fill="#f3a05d"/></svg></span>
+          <p>EVERY QUESTION<br>DESERVES A SONG.</p>
+        </div>
       </div>
 
       <div class="casting-panel">
