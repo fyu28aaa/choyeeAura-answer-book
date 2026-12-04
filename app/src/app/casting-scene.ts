@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import type { CastingPhysics, CastSide } from './casting-physics';
+import { BLOCK_HEIGHT, blockPoint } from './casting-shape';
 
-const HEIGHT = 0.55;
-const DURATION = 1900;
+const HEIGHT = BLOCK_HEIGHT;
 
 function woodTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -67,9 +68,7 @@ function blockGeometry(): THREE.BufferGeometry {
   const rings = 20;
   const segments = 48;
   const point = (r: number, angle: number, top: boolean) => {
-    const x = Math.cos(angle) * r;
-    const z = Math.sin(angle) * r * 0.62;
-    const y = top ? 0.07 + (HEIGHT - 0.07) * Math.sqrt(Math.max(0, 1 - r * r)) : 0;
+    const [x, y, z] = blockPoint(r, angle, top);
     vertices.push(x, y, z);
     uv.push((x + 1) / 2, z / 0.62);
   };
@@ -107,7 +106,7 @@ function blockGeometry(): THREE.BufferGeometry {
   const curve: Array<[number, number, number]> = [];
   for (let j = 0; j <= segments; j++) {
     const a = j * Math.PI / segments;
-    curve.push([Math.cos(a), 0, Math.sin(a) * 0.62], [Math.cos(a), 0.07, Math.sin(a) * 0.62]);
+    curve.push(blockPoint(1, a, false), blockPoint(1, a, true));
   }
   wall(curve);
   const straight: Array<[number, number, number]> = [];
@@ -136,6 +135,9 @@ export class CastingScene {
   private readonly texture = woodTexture();
   private readonly lacquer = lacquerTexture();
   private frame = 0;
+  private activeSimulation?: CastingPhysics;
+  private cancelCast?: () => void;
+  private disposed = false;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
@@ -231,36 +233,53 @@ export class CastingScene {
     this.renderer.render(this.scene, this.camera);
   }
 
-  cast(sides: [number, number]): Promise<void> {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.place(sides);
-      this.renderer.render(this.scene, this.camera);
-      return Promise.resolve();
-    }
-    return new Promise(resolve => {
-      const start = performance.now();
-      const startPositions = this.blocks.map(block => block.position.clone());
-      const startRotations = this.blocks.map(block => block.rotation.clone());
+  async cast(): Promise<[CastSide, CastSide]> {
+    const { CastingPhysics, initializePhysics } = await import('./casting-physics');
+    await initializePhysics();
+    if (this.disposed) throw new Error('Casting scene disposed');
+    const simulation = new CastingPhysics(() => {
+      const value = new Uint32Array(1);
+      crypto.getRandomValues(value);
+      return value[0] / 0x100000000;
+    });
+    this.activeSimulation = simulation;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return new Promise((resolve, reject) => {
+      let previous: number | undefined;
+      let accumulator = 0;
+      this.cancelCast = () => reject(new Error('Casting scene disposed'));
       const step = (now: number) => {
-        const t = Math.min((now - start) / DURATION, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        this.blocks.forEach((block, i) => {
-          const endY = sides[i] ? 0.01 : HEIGHT + 0.01;
-          const arc = t < 0.55 ? 2 * Math.sin(Math.PI * t / 0.55) : Math.abs(Math.sin((t - 0.55) * Math.PI * 4)) * (1 - t) * 0.65;
-          const targetX = sides[i] ? 0 : Math.PI;
-          const rotationX = startRotations[i].x + (Math.PI * 4 + targetX - startRotations[i].x) * ease;
-          const clearance = Math.abs(Math.sin(rotationX)) * 0.62 + Math.max(0, -Math.cos(rotationX)) * HEIGHT + 0.01;
-          const height = Math.max(THREE.MathUtils.lerp(startPositions[i].y, endY, ease) + arc, clearance);
-          block.position.set(startPositions[i].x + (i ? -1 : 1) * Math.sin(Math.PI * t) * 0.4, height, startPositions[i].z + Math.sin(Math.PI * t) * (i ? -0.3 : 0.3));
-          block.rotation.order = 'YXZ';
-          block.rotation.set(rotationX, startRotations[i].y + (i ? -1 : 1) * Math.PI * 2 * ease, Math.sin(Math.PI * t) * (i ? -1 : 1));
-        });
-        this.renderer.render(this.scene, this.camera);
-        if (t < 1) this.frame = requestAnimationFrame(step);
-        else {
-          this.place(sides);
-          this.renderer.render(this.scene, this.camera);
-          resolve();
+        try {
+          accumulator += reducedMotion ? 100 / 120 : Math.min((now - (previous ?? now)) / 1000, 0.1);
+          previous = now;
+          let settled = false;
+          while (accumulator >= 1 / 120 && !settled) {
+            settled = simulation.step();
+            accumulator -= 1 / 120;
+          }
+          if (!reducedMotion || settled) {
+            this.blocks.forEach((block, i) => {
+              const position = simulation.bodies[i].translation();
+              const rotation = simulation.bodies[i].rotation();
+              block.position.set(position.x, position.y, position.z);
+              block.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+            });
+            this.renderer.render(this.scene, this.camera);
+          }
+          if (settled) {
+            const result = simulation.result();
+            simulation.dispose();
+            this.activeSimulation = undefined;
+            this.cancelCast = undefined;
+            resolve(result);
+          } else {
+            this.frame = requestAnimationFrame(step);
+          }
+        } catch (error) {
+          simulation.dispose();
+          this.activeSimulation = undefined;
+          this.cancelCast = undefined;
+          reject(error);
         }
       };
       this.frame = requestAnimationFrame(step);
@@ -268,7 +287,10 @@ export class CastingScene {
   }
 
   dispose(): void {
+    this.disposed = true;
     cancelAnimationFrame(this.frame);
+    this.cancelCast?.();
+    this.activeSimulation?.dispose();
     this.resizeObserver.disconnect();
     this.scene.traverse(object => {
       if (object instanceof THREE.Mesh) {

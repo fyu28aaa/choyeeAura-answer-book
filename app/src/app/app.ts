@@ -40,7 +40,7 @@ export class App implements AfterViewInit, OnDestroy {
       this.scene = new CastingScene(this.canvas.nativeElement);
     } catch (error) {
       console.error('Unable to initialize the 3D scene:', error);
-      this.sceneError.set('無法啟用 3D 畫面，請確認瀏覽器支援 WebGL。你仍可使用文字結果。');
+      this.sceneError.set('無法啟用 3D 畫面，請確認瀏覽器支援 WebGL，然後重新整理頁面。');
     }
   }
 
@@ -96,25 +96,38 @@ export class App implements AfterViewInit, OnDestroy {
       return;
     }
     this.locked ??= { question, number, date: localDate() };
-    const sides: [number, number] = [randomInt(2), randomInt(2)];
     this.rolling.set(true);
     this.faces.set(['', '']);
     this.status.set('筊杯落下中⋯');
+    let sides: Awaited<ReturnType<CastingScene['cast']>>;
     try {
-      await this.scene?.cast(sides);
+      if (!this.scene) throw new Error('3D casting scene is unavailable');
+      sides = await this.scene.cast();
     } catch (error) {
+      if (this.destroyed) return;
       console.error('Unable to animate the 3D cast:', error);
-      this.sceneError.set('3D 動畫發生錯誤，請重新整理頁面。你仍可使用文字結果。');
+      this.sceneError.set('筊杯未能正常落定，請再試一次；如果問題持續，請重新整理頁面。');
+      this.status.set('這次未能判讀，請重新擲筊。');
+      this.streak.set(0);
+      this.rolling.set(false);
+      return;
     }
     if (this.destroyed) return;
+    this.sceneError.set('');
     this.rolling.set(false);
-    this.faces.set([sides[0] ? '凸面' : '平面', sides[1] ? '凸面' : '平面']);
+    const label = (side: typeof sides[number]) => side === 'flat' ? '平面' : side === 'rounded' ? '凸面' : '立筊';
+    this.faces.set([label(sides[0]), label(sides[1])]);
+    if (sides.includes('standing')) {
+      this.streak.set(0);
+      this.status.set('立筊：無法判讀，連續次數歸零，請重新擲筊。');
+      return;
+    }
     if (sides[0] !== sides[1]) {
       this.streak.update(value => value + 1);
       this.status.set(`聖筊（一平一凸）！連續 ${this.streak()} 次。`);
     } else {
       this.streak.set(0);
-      this.status.set(sides[0] === 0 ? '笑筊（兩平）：連續次數歸零，可再試一次。' : '陰筊（兩凸）：連續次數歸零，可再試一次。');
+      this.status.set(sides[0] === 'flat' ? '笑筊（兩平）：連續次數歸零，可再試一次。' : '陰筊（兩凸）：連續次數歸零，可再試一次。');
     }
     if (this.streak() === 3) {
       this.reading.set(selectAnswer(this.locked.question, this.locked.number, this.locked.date));
