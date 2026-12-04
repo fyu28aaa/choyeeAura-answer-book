@@ -1,107 +1,129 @@
-<main>
-  <a class="skip-link" href="#question">跳至提問</a>
+<main [class.in-session]="step() !== 'welcome'">
   <div class="topline">
-    <span class="brand"><b aria-hidden="true">✳</b> JOEY / ANSWER COLLECTION</span>
-    <nav aria-label="主要導覽"><a href="#listening-room">開始提問 ↗</a><a href="#how-it-works">玩法說明</a></nav>
+    <span class="brand"><b aria-hidden="true">✳</b> 祖兒的答案之書 <small>THE ANSWER COLLECTION</small></span>
+    <details class="help">
+      <summary>怎麼玩 <span aria-hidden="true">＋</span></summary>
+      <div class="help-card"><strong>一個問題，一首回音。</strong><p>寫下心事 → 選擇 1–416 → 連續三次聖筊 → 揭開歌詞。</p><p>笑筊、陰筊或立筊會讓次數歸零。答案只供娛樂與反思，不是預言。</p></div>
+    </details>
   </div>
 
-  <header class="masthead">
+  <header class="masthead" [hidden]="step() !== 'welcome'">
     <div class="hero-copy">
-      <p class="eyebrow">SIDE A &nbsp;·&nbsp; AN ANSWER FOR YOU</p>
-      <h1>祖兒的<br>答案之書<span>。</span></h1>
-      <p class="intro">把心事交給一個數字，<br>讓歌聲陪你想一想。</p>
-      <a class="hero-cta" href="#question">為心事，選一首歌 <span aria-hidden="true">↗</span></a>
-      <div class="hero-footer"><span>心有所問</span><span class="hero-rule"></span><span class="flower-mark" aria-hidden="true">✿</span><span>自有回音</span></div>
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> A LITTLE SPACE FOR YOURSELF</p>
+      <h1>有些心事，<br>讓一首歌<br><em>陪你想。</em></h1>
+      <p class="intro">不急著找答案。<br>先把此刻的問題，交給祖兒的歌。</p>
+      <button class="primary start" type="button" (click)="begin()">放下心事，開始 <span aria-hidden="true">↗</span></button>
+      <p class="micro">不需登入 · 問題不會上傳 · 30 首歌 / 47 個片段</p>
     </div>
-    <div class="album-art" aria-hidden="true">
-      <div class="sleeve">
-        <svg class="sleeve-flowers" viewBox="0 0 145 185" fill="none" aria-hidden="true" focusable="false">
-          <path d="M75 180C72 135 81 101 91 61M75 180C68 135 52 106 40 77M75 180C83 147 105 125 116 93" stroke="#667b58" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M75 174C52 161 40 143 37 121C59 131 72 147 75 174Z" fill="#809369"/>
-          <path d="M75 168C91 148 105 143 124 144C108 160 91 169 75 168Z" fill="#a2a979"/>
-          <path d="M91 68C75 67 69 55 71 33L81 41L91 25L101 41L111 33C113 55 107 67 91 68Z" fill="#d67040"/>
-          <path d="M91 68C82 65 79 53 81 41L91 25L101 41C103 53 100 65 91 68Z" fill="#f3a05d"/>
-          <path d="M40 84C27 83 21 73 23 55L31 62L40 48L49 62L57 55C59 73 53 83 40 84Z" fill="#cb6337"/>
-          <path d="M40 84C33 82 30 72 31 62L40 48L49 62C50 72 47 82 40 84Z" fill="#ef9553"/>
-          <path d="M116 100C105 99 100 91 102 75L109 81L116 69L123 81L130 75C132 91 127 99 116 100Z" fill="#d87a43"/>
-          <path d="M116 100C110 98 108 90 109 81L116 69L123 81C124 90 122 98 116 100Z" fill="#f5ac68"/>
+    <button class="album-art" type="button" (click)="begin()" aria-label="抽出唱片，開始提問">
+      <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
+      <span class="vinyl" aria-hidden="true"><span class="vinyl-label"><small>THE ANSWER</small><span>祖</span><small>ORANGE TULIP</small></span></span>
+      <span class="sleeve" aria-hidden="true">
+        <span class="sleeve-top">JOEY YUNG / THE ANSWER COLLECTION</span>
+        <span class="sleeve-number">VOL.<br><b>01</b></span>
+        <span class="sleeve-title">心有所問<br><i>自有回音</i></span>
+        <svg class="sleeve-flowers" viewBox="0 0 145 185" fill="none">
+          <path d="M75 180C72 135 81 101 91 61M75 180C68 135 52 106 40 77M75 180C83 147 105 125 116 93" stroke="#647551" stroke-width="2.2"/>
+          <path d="M75 174C52 161 40 143 37 121C59 131 72 147 75 174ZM75 168C91 148 105 143 124 144C108 160 91 169 75 168Z" fill="#809369"/>
+          <path d="M91 68C75 67 69 55 71 33L81 41L91 25L101 41L111 33C113 55 107 67 91 68ZM40 84C27 83 21 73 23 55L31 62L40 48L49 62L57 55C59 73 53 83 40 84ZM116 100C105 99 100 91 102 75L109 81L116 69L123 81L130 75C132 91 127 99 116 100Z" fill="#dc6a32"/>
+          <path d="M91 68C82 65 79 53 81 41L91 25L101 41C103 53 100 65 91 68ZM40 84C33 82 30 72 31 62L40 48L49 62C50 72 47 82 40 84ZM116 100C110 98 108 90 109 81L116 69L123 81C124 90 122 98 116 100Z" fill="#ffae62"/>
         </svg>
-        <span class="sleeve-top">THE ANSWER COLLECTION</span>
-        <span class="sleeve-number">01—416</span>
-        <span class="sleeve-title">答案<br>之書</span>
-        <span class="sleeve-bottom">A LITTLE ANSWER FROM JOEY</span>
-      </div>
-      <div class="vinyl">
-        <div class="vinyl-label"><small>THE ANSWER</small><span>祖</span><small>33 ⅓ RPM</small></div>
-      </div>
-      <span class="edition">ORANGE TULIP<br>EDITION / VOL. 01</span>
-    </div>
+        <span class="sleeve-bottom">416 POSSIBILITIES. ONE LITTLE ANSWER.</span>
+      </span>
+      <span class="play-tag"><span aria-hidden="true">↗</span> 輕觸封套 · 開始你的這一面</span>
+      <span class="edition" aria-hidden="true">ORANGE TULIP EDITION<br>AN ANSWER, NOT A PREDICTION.</span>
+    </button>
   </header>
 
-  <section id="how-it-works" class="liner-notes" aria-label="玩法說明">
-    <div><span class="note-index">01 / ASK</span><p>留下一個問題</p><small>給此刻的自己，一點空間。</small></div>
-    <div><span class="note-index">02 / CHOOSE</span><p>選擇 1–416</p><small>跟著直覺，挑一個數字。</small></div>
-    <div><span class="note-index">03 / DISCOVER</span><p>三次聖筊，一句回音</p><small>讓歌詞成為思考的起點。</small></div>
-  </section>
-  <div class="section-bar"><span>SIDE B / THE LISTENING ROOM</span><span>30 首歌 · 47 個片段</span></div>
-  <section id="listening-room" class="book" aria-label="答案之書">
-    <form (submit)="cast($event)" class="workspace">
-      <div class="fields">
-        <div class="section-heading"><span>01</span><div><p>THE QUESTION</p><h2>心裡想問什麼？</h2></div></div>
-        <label class="sr-only" for="question">你的問題</label>
-        <textarea id="question" maxlength="300" required placeholder="例如：我應該勇敢往前走嗎？" [value]="question()" [disabled]="rolling()" (input)="updateQuestion($event)"></textarea>
-        <p class="hint">靜下心來，問一個具體的問題。</p>
+  <section class="listening-room" [hidden]="step() === 'welcome'" aria-label="你的答案之旅">
+    <nav class="step-nav" aria-label="進度">
+      <button type="button" [disabled]="rolling() || step() === 'result'" [attr.aria-current]="step() === 'question' ? 'step' : null" (click)="backToQuestion()"><span>01</span> 寫下心事</button>
+      <i aria-hidden="true"></i>
+      <button type="button" [disabled]="!question().trim() || rolling() || step() === 'result'" [attr.aria-current]="step() === 'number' ? 'step' : null" (click)="backToNumber()"><span>02</span> 選個數字</button>
+      <i aria-hidden="true"></i>
+      <span class="last-step" [attr.aria-current]="step() === 'cast' || step() === 'result' ? 'step' : null"><span>03</span> 尋找回音</span>
+    </nav>
 
-        <div class="section-heading"><span>02</span><div><p>YOUR NUMBER</p><h2>選一個數字</h2></div></div>
-        <div class="number-row">
-          <label class="sr-only" for="number">選擇 1 至 416 的數字</label>
-          <input id="number" type="number" min="1" max="416" step="1" inputmode="numeric" required placeholder="1 — 416" [value]="number()" [disabled]="rolling()" (input)="updateNumber($event)">
-          <button class="secondary" type="button" [disabled]="rolling()" (click)="randomNumber()">隨機選擇</button>
-        </div>
-        <p class="hint">同一天、同一個問題和數字，會得到相同的答案。</p>
-        <div class="track-note" aria-hidden="true">
-          <span class="flower-badge"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27V15M16 23C12 23 10 21 9 18M16 24C20 24 22 22 23 19" stroke="#667b58" stroke-width="1.5" stroke-linecap="round"/><path d="M16 17C11 17 9 13 10 7L13 9L16 5L19 9L22 7C23 13 21 17 16 17Z" fill="#d46f3e"/><path d="M16 17C13 16 12 13 13 9L16 5L19 9C20 13 19 16 16 17Z" fill="#f3a05d"/></svg></span>
-          <p>EVERY QUESTION<br>DESERVES A SONG.</p>
-        </div>
+    <div class="experience">
+      <aside class="session-note">
+        <p class="eyebrow">YOUR PRIVATE LISTENING ROOM</p>
+        <div class="mini-record" [class.spinning]="rolling()" [class.open]="step() === 'result'" aria-hidden="true"><span>祖<br><small>THE ANSWER</small></span></div>
+        <p class="session-label">{{ step() === 'question' ? '先聽聽，自己的聲音。' : step() === 'number' ? '跟著直覺，不用想太多。' : step() === 'result' ? '這一首，留給此刻的你。' : '慢慢來，答案正在路上。' }}</p>
+        @if (question() && step() !== 'question') { <p class="question-preview">「{{ question() }}」</p> }
+        @if (number() && (step() === 'cast' || step() === 'result')) { <span class="number-ticket">YOUR NUMBER <b>{{ number().padStart(3, '0') }}</b></span> }
+        <span class="session-flower" aria-hidden="true">✳</span>
+        <p class="privacy">只屬於你的一刻。<br>你的問題不會離開這個瀏覽器。</p>
+      </aside>
+
+      <div class="interaction">
+        <form class="step-card" [hidden]="step() !== 'question'" (submit)="chooseNumber($event)">
+          <p class="eyebrow">SIDE A / THE QUESTION</p>
+          <h2><label for="question">此刻，<br>心裡有什麼？</label></h2>
+          <p class="description">關於愛、關於往前走，或只是今天的自己。</p>
+          <textarea id="question" maxlength="300" required placeholder="把你的心事，寫在這裡…" [value]="question()" (input)="updateQuestion($event)" [disabled]="step() !== 'question'"></textarea>
+          <div class="input-caption"><span>不用寫得完美，真心就好。</span><span>{{ question().length }} / 300</span></div>
+          <div class="prompts"><span>不知道從哪開始？試試</span>@for (prompt of prompts; track prompt) { <button type="button" (click)="usePrompt(prompt)">{{ prompt }} <span aria-hidden="true">↗</span></button> }</div>
+          @if (formError()) { <p class="form-error" role="alert">{{ formError() }}</p> }
+          <button type="submit" class="primary">寫好了，下一面 <span aria-hidden="true">→</span></button>
+        </form>
+
+        <form class="step-card number-card" [hidden]="step() !== 'number'" (submit)="prepareCast($event)">
+          <p class="eyebrow">SIDE B / YOUR INTUITION</p>
+          <h2><label for="number">哪個數字，<br>讓你停下來？</label></h2>
+          <p class="description">拖動唱片下的滑桿，或直接輸入 1–416。</p>
+          <div class="number-platter" [style.--angle]="numberAngle()">
+            <label class="sr-only" for="number">你的數字，1 至 416</label>
+            <input id="number" type="number" min="1" max="416" step="1" required inputmode="numeric" [value]="number()" (input)="updateNumber($event)" [disabled]="step() !== 'number'">
+            <span aria-hidden="true">YOUR NUMBER</span>
+          </div>
+          <label class="sr-only" for="number-slider">拖動選擇數字</label>
+          <input id="number-slider" class="number-slider" type="range" min="1" max="416" step="1" [value]="number() || '1'" (input)="updateNumber($event)">
+          <div class="range-caption"><span>001</span><button class="shuffle" type="button" (click)="randomNumber()">↻ 交給直覺</button><span>416</span></div>
+          <p class="hint">數字不是歌單編號。同一天、相同問題與數字，答案相同。</p>
+          @if (formError()) { <p class="form-error" role="alert">{{ formError() }}</p> }
+          <button class="primary" type="submit">就這個數字，去擲筊 <span aria-hidden="true">→</span></button>
+          <button class="text-button" type="button" (click)="backToQuestion()">← 回去改寫心事</button>
+        </form>
+
+        <section class="step-card casting-panel" [hidden]="step() !== 'cast'" [class.is-rolling]="rolling()" [attr.aria-busy]="rolling()" aria-labelledby="cast-title">
+          <p class="eyebrow">THE RITUAL / TAKE YOUR TIME</p>
+          <h2 id="cast-title" tabindex="-1">心有所問，<br>擲出一點可能。</h2>
+          <p class="description">連續三次聖筊，解鎖你的歌詞。<br>笑筊、陰筊或立筊，便重新累積。</p>
+          <div class="stage">
+            <span class="stage-caption">{{ rolling() ? '落下、翻轉，等待落定…' : '一平一凸，是聖筊。' }}</span>
+            <canvas #canvas aria-label="兩個立體筊杯在木桌上" role="img"></canvas>
+            <div class="face-labels" aria-hidden="true"><span>{{ faces()[0] || '第一筊杯' }}</span><span>{{ faces()[1] || '第二筊杯' }}</span></div>
+          </div>
+          @if (sceneError()) { <p class="form-error" role="alert">{{ sceneError() }}</p> }
+          <div class="progress" [attr.aria-label]="'連續聖筊 ' + streak() + ' 次，共需三次'">
+            @for (mark of [1, 2, 3]; track mark) { <span [class.done]="streak() >= mark">{{ streak() >= mark ? '✳' : '0' + mark }}</span> }
+          </div>
+          <p class="status" role="status">{{ status() }}</p>
+          @if (reading()) {
+            <button id="reveal" class="primary reveal" type="button" (click)="reveal()">抽出屬於你的歌 <span aria-hidden="true">↗</span></button>
+          } @else {
+            <button class="primary cast-button" type="button" (click)="cast($event)" [disabled]="rolling()">{{ rolling() ? '等待筊杯落定…' : streak() ? '再擲一次 · ' + streak() + ' / 3' : '擲出筊杯' }} <span aria-hidden="true">↗</span></button>
+          }
+          <button class="text-button" type="button" [disabled]="rolling()" (click)="backToNumber()">← 回去選擇數字</button>
+        </section>
+
+        @if (step() === 'result') {
+          @if (reading(); as result) {
+            <section id="result" class="step-card result" aria-labelledby="result-title">
+              <p class="eyebrow">YOUR ANSWER / NO. {{ result.number }}</p>
+              <h2 id="result-title" tabindex="-1">這一句，<br>送給此刻的你。</h2>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote>{{ result.answer.text }}</blockquote>
+              <p class="song">容祖兒 ·《{{ result.answer.song }}》</p>
+              <div class="result-rule" aria-hidden="true"><span></span>✳<span></span></div>
+              <p class="description">不必把它當成決定。<br>只是換一種方式，聽聽自己的心。</p>
+              <p class="hint">{{ result.date }} · {{ result.matched ? '依問題關鍵字選取' : '從全部片段選取' }}</p>
+              <button class="primary" type="button" (click)="again()">再留一個問題 <span aria-hidden="true">↗</span></button>
+            </section>
+          }
+        }
       </div>
-
-      <div class="casting-panel" [class.is-rolling]="rolling()" [attr.aria-busy]="rolling()">
-        <div class="section-heading casting-heading"><span>03</span><div><p>CAST THE BLOCKS</p><h2>擲筊，請一個答案</h2></div></div>
-        <p class="casting-description">連續三次聖筊，便可翻開答案。笑筊、陰筊或立筊會重新計算。</p>
-        <div class="stage">
-          <div class="stage-caption"><span>THE CASTING TABLE</span><span>一念之間</span></div>
-          <canvas #canvas aria-label="兩個立體筊杯在木桌上" role="img"></canvas>
-          <div class="face-labels" aria-hidden="true"><span>{{ faces()[0] || '第一筊杯' }}</span><span>{{ faces()[1] || '第二筊杯' }}</span></div>
-        </div>
-        @if (sceneError()) { <p class="scene-error" role="alert">{{ sceneError() }}</p> }
-        <div class="progress" [attr.aria-label]="'連續聖筊 ' + streak() + ' 次'">
-          <span [class.done]="streak() >= 1">一</span><i></i>
-          <span [class.done]="streak() >= 2">二</span><i></i>
-          <span [class.done]="streak() >= 3">三</span>
-        </div>
-        <p class="status" role="status" aria-live="polite">{{ status() }}</p>
-        <button class="primary" type="submit" [disabled]="rolling() || !!reading()">
-          {{ rolling() ? '筊 杯 落 下 中' : reading() ? '三 聖 筊 · 答 案 已 揭 曉' : '擲 出 筊 杯' }} <span aria-hidden="true">↗</span>
-        </button>
-        <p class="legend">一平一凸 · 聖筊　　兩平 · 笑筊　　兩凸 · 陰筊</p>
-      </div>
-    </form>
-
-    @if (reading(); as result) {
-      <section id="result" class="result" aria-live="polite">
-        <div class="result-top"><span>NOW PLAYING</span><span>NO. {{ result.number }}</span></div>
-        <div class="answer-disc" aria-hidden="true"><span>祖</span></div>
-        <p class="asked">「{{ result.question }}」</p>
-        <blockquote>「{{ result.answer.text }}」</blockquote>
-        <p class="song">容祖兒 ·《{{ result.answer.song }}》</p>
-        <p class="hint">{{ result.date }} · {{ result.matched ? '依問題關鍵字選取' : '未匹配關鍵字，從全部片段選取' }}</p>
-        <button class="secondary" type="button" (click)="again()">再問一個問題</button>
-      </section>
-    }
+    </div>
   </section>
-  <footer>
-    <span>JOEY / ANSWER COLLECTION</span>
-    <p>歌詞選自你提供的內容，按關鍵字配對，並非 AI 理解或預言。<br>
-    416 個數字會重複對應有限的片段。問題只在瀏覽器中處理。僅供娛樂與自我反思。</p>
-  </footer>
+  <footer><span>ORANGE TULIP EDITION <b aria-hidden="true">✳</b> MADE FOR A QUIET MOMENT</span><span>歌詞選自使用者提供的內容 · 關鍵字配對，非 AI 預言 · 僅供娛樂</span></footer>
 </main>

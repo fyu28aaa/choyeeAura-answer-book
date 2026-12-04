@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, computed, signal } from '@angular/core';
 import { selectAnswer, type Reading } from './answer-selection';
 import { CastingScene } from './casting-scene';
 
@@ -28,12 +28,75 @@ export class App implements AfterViewInit, OnDestroy {
 
   protected readonly question = signal('');
   protected readonly number = signal('');
+  protected readonly numberAngle = computed(() => `${(Number(this.number()) || 1) / 416 * 360}deg`);
   protected readonly streak = signal(0);
   protected readonly rolling = signal(false);
   protected readonly status = signal('靜心想好問題，準備擲出第一筊。');
   protected readonly faces = signal<[string, string]>(['', '']);
   protected readonly reading = signal<Reading | null>(null);
   protected readonly sceneError = signal('');
+  protected readonly step = signal<'welcome' | 'question' | 'number' | 'cast' | 'result'>('welcome');
+  protected readonly formError = signal('');
+  protected readonly prompts = ['我應該勇敢往前走嗎？', '是時候放下了嗎？', '工作遇到瓶頸，怎麼辦？'];
+
+  protected begin(): void {
+    this.step.set('question');
+    this.focus('question');
+  }
+
+  protected usePrompt(prompt: string): void {
+    this.question.set(prompt);
+    this.formError.set('');
+    this.resetProgress();
+    this.focus('question');
+  }
+
+  protected chooseNumber(event?: Event): void {
+    event?.preventDefault();
+    if (this.rolling()) return;
+    if (!this.question().trim()) {
+      this.formError.set('先留下一個問題，讓這首歌有個方向。');
+      this.focus('question');
+      return;
+    }
+    this.formError.set('');
+    if (!this.number()) this.number.set(String(randomInt(416) + 1));
+    this.step.set('number');
+    this.focus('number');
+  }
+
+  protected prepareCast(event: Event): void {
+    event.preventDefault();
+    const number = Number(this.number());
+    if (!Number.isInteger(number) || number < 1 || number > 416) {
+      this.formError.set('請選擇 1 到 416 之間的整數。');
+      this.focus('number');
+      return;
+    }
+    this.formError.set('');
+    this.step.set('cast');
+    this.focus('cast-title');
+  }
+
+  protected backToQuestion(): void {
+    if (!this.rolling()) this.begin();
+  }
+
+  protected backToNumber(): void {
+    if (!this.rolling()) this.chooseNumber();
+  }
+
+  protected reveal(): void {
+    if (!this.reading()) return;
+    this.step.set('result');
+    this.focus('result-title');
+  }
+
+  private focus(id: string): void {
+    requestAnimationFrame(() => {
+      if (!this.destroyed) document.getElementById(id)?.focus();
+    });
+  }
 
   ngAfterViewInit(): void {
     try {
@@ -51,16 +114,19 @@ export class App implements AfterViewInit, OnDestroy {
 
   protected updateQuestion(event: Event): void {
     this.question.set((event.target as HTMLTextAreaElement).value);
+    this.formError.set('');
     this.resetProgress();
   }
 
   protected updateNumber(event: Event): void {
     this.number.set((event.target as HTMLInputElement).value);
+    this.formError.set('');
     this.resetProgress();
   }
 
   protected randomNumber(): void {
     this.number.set(String(randomInt(416) + 1));
+    this.formError.set('');
     this.resetProgress();
   }
 
@@ -77,12 +143,12 @@ export class App implements AfterViewInit, OnDestroy {
     this.question.set('');
     this.number.set('');
     this.resetProgress();
-    document.getElementById('question')?.focus();
+    this.begin();
   }
 
   protected async cast(event: Event): Promise<void> {
     event.preventDefault();
-    if (this.rolling() || this.reading()) return;
+    if (this.step() !== 'cast' || this.rolling() || this.reading()) return;
     const question = this.question().trim();
     const number = Number(this.number());
     if (!question) {
@@ -131,10 +197,8 @@ export class App implements AfterViewInit, OnDestroy {
     }
     if (this.streak() === 3) {
       this.reading.set(selectAnswer(this.locked.question, this.locked.number, this.locked.date));
-      requestAnimationFrame(() => document.getElementById('result')?.scrollIntoView({
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      }));
+      this.status.set('三次聖筊。你的歌，已經準備好了。');
+      this.focus('reveal');
     }
   }
 }
